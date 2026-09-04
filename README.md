@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Yogesh Gavade - Professional Portfolio
 
 A modern, interactive portfolio website built with **Next.js 14**, **React 18**, **Tailwind CSS**, and **Framer Motion** animations.
@@ -239,3 +240,7 @@ This project is open source and available for personal use.
 ---
 
 **Built with ❤️ using modern web technologies**
+=======
+# Portfolios-Yogesh
+A modern, high-performance portfolio website showcasing AI/ML expertise, published patents,  and full-stack development projects. Built with Next.js 14, React 18, Framer Motion, and  Tailwind CSS. Features smooth animations, mobile optimization, and contact integration via EmailJS. 
+>>>>>>> 42dbed3fc9190cc0486a9c891adaaa3d81e634a8
