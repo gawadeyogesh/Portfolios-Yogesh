@@ -49,12 +49,12 @@ const Hero = () => {
     <section className="min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Animated background elements */}
       <motion.div
-        animate={{ float: [0, 20, 0] }}
+        animate={{ y: [0, 20, 0] }}
         transition={{ duration: 6, repeat: Infinity }}
         className="absolute top-20 left-10 w-72 h-72 bg-primary-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10"
       />
       <motion.div
-        animate={{ float: [0, -20, 0] }}
+        animate={{ y: [0, -20, 0] }}
         transition={{ duration: 8, repeat: Infinity, delay: 2 }}
         className="absolute bottom-20 right-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10"
       />
