@@ -1,12 +1,79 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import StructuredData from '@/components/StructuredData'
+import { person, siteDescription, siteKeywords, siteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Yogesh Gavade - AI/ML & R&D Professional | Software Developer',
-  description: 'AI/ML & R&D Professional | Computer Vision • Machine Learning | Published Indian Utility Patent | Java • Python • SQL • Next.js | Portfolio',
-  keywords: 'AI/ML, Machine Learning, Computer Vision, R&D Professional, Software Developer, Full Stack, Patent, Java, Python, Next.js, Yogesh Gavade',
-  authors: [{ name: 'Gavade Yogesh', url: 'https://gavadeyogesh.com' }],
-  creator: 'Gavade Yogesh',
+  // Makes every relative canonical/OG URL below resolve to an absolute one.
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default: `${person.name} — ${person.jobTitle} | Portfolio`,
+    // Sub-pages set just their own name; this appends the identity.
+    template: `%s | ${person.name}`,
+  },
+  description: siteDescription,
+  keywords: siteKeywords,
+  applicationName: `${person.name} Portfolio`,
+  authors: [{ name: person.name, url: siteUrl }],
+  creator: person.name,
+  publisher: person.name,
+  category: 'technology',
+
+  alternates: {
+    canonical: '/',
+  },
+
+  openGraph: {
+    type: 'profile',
+    firstName: person.firstName,
+    lastName: person.lastName,
+    username: person.name,
+    title: `${person.name} — ${person.jobTitle}`,
+    description: siteDescription,
+    url: siteUrl,
+    siteName: `${person.name} — Portfolio`,
+    locale: 'en_IN',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: `${person.name} — ${person.jobTitle}`,
+      },
+    ],
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title: `${person.name} — ${person.jobTitle}`,
+    description: siteDescription,
+    images: ['/opengraph-image'],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+
+  // Paste the token from Google Search Console here to verify ownership.
+  // verification: { google: 'your-google-site-verification-token' },
+
+  appleWebApp: {
+    capable: true,
+    title: person.name,
+    statusBarStyle: 'default',
+  },
+
   formatDetection: {
     email: false,
     telephone: false,
@@ -18,7 +85,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: '#0f172a',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({
@@ -29,14 +96,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta charSet="utf-8" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Gavade Yogesh" />
+        <StructuredData />
       </head>
       <body>
         <div className="gradient-bg" />
-        {children}
+        <Header />
+        <main className="relative overflow-hidden min-h-screen">{children}</main>
+        <Footer />
       </body>
     </html>
   )

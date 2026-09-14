@@ -40,15 +40,15 @@ const Patents = () => {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.h2
+            <motion.h1
               className="text-5xl md:text-6xl font-bold text-gradient mb-4"
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               Published Innovation
-            </motion.h2>
+            </motion.h1>
             <div className="w-32 h-1 bg-gradient-to-r from-primary-500 via-blue-500 to-cyan-500 mx-auto rounded-full" />
-            <p className="text-gray-400 mt-4">Indian Utility Patent • Recognized Innovation • Tech Research</p>
+            <p className="text-slate-500 mt-4">Indian Utility Patent • Recognized Innovation • Tech Research</p>
           </motion.div>
 
           {/* Patent Card */}
@@ -72,19 +72,19 @@ const Patents = () => {
                   transition={{ duration: 2, repeat: Infinity }}
                   className="p-3 bg-green-500/20 rounded-lg"
                 >
-                  <Award size={32} className="text-green-400" />
+                  <Award size={32} className="text-green-600" />
                 </motion.div>
                 <div>
-                  <h3 className="text-3xl font-bold text-white mb-2">
+                  <h3 className="text-3xl font-bold text-slate-900 mb-2">
                     Published Indian Utility Patent
                   </h3>
-                  <p className="text-green-400 font-semibold">June 2026</p>
+                  <p className="text-green-600 font-semibold">June 2026</p>
                 </div>
               </div>
 
               {/* Title */}
               <div className="mb-6">
-                <p className="text-lg text-gray-300 leading-relaxed">
+                <p className="text-lg text-slate-600 leading-relaxed">
                   <strong>Title:</strong> Road Sign Recognition System Using CNN and Reinforcement Learning
                   Guided GAN-Based Reconstruction for Damaged Road Signs
                 </p>
@@ -92,7 +92,7 @@ const Patents = () => {
 
               {/* Description */}
               <div className="mb-8">
-                <p className="text-gray-400 leading-relaxed">
+                <p className="text-slate-500 leading-relaxed">
                   Developed an AI-based framework using CNN for traffic sign classification and Reinforcement
                   Learning Guided GAN (RL-GAN) for reconstructing damaged or partially visible road signs. This
                   innovative approach combines deep learning with reinforcement learning to achieve robust sign
@@ -113,22 +113,22 @@ const Patents = () => {
                     whileHover={{ x: 5 }}
                     className="bg-dark-surface border border-dark-border rounded-lg p-4"
                   >
-                    <p className="text-gray-400 text-sm mb-1">{info.label}</p>
-                    <p className="text-primary-400 font-semibold">{info.value}</p>
+                    <p className="text-slate-500 text-sm mb-1">{info.label}</p>
+                    <p className="text-primary-600 font-semibold">{info.value}</p>
                   </motion.div>
                 ))}
               </div>
 
               {/* Technologies */}
               <div className="mb-6">
-                <h4 className="text-lg font-semibold text-white mb-3">Technologies Used</h4>
+                <h4 className="text-lg font-semibold text-slate-900 mb-3">Technologies Used</h4>
                 <div className="flex flex-wrap gap-2">
                   {['Python', 'TensorFlow', 'Keras', 'OpenCV', 'CNN', 'GAN', 'Reinforcement Learning', 'NumPy', 'Pandas'].map(
                     (tech) => (
                       <motion.span
                         key={tech}
                         whileHover={{ scale: 1.05 }}
-                        className="px-3 py-1 bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-full text-sm text-green-300"
+                        className="px-3 py-1 bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-full text-sm text-green-700"
                       >
                         {tech}
                       </motion.span>
@@ -139,7 +139,7 @@ const Patents = () => {
 
               {/* Responsibilities */}
               <div>
-                <h4 className="text-lg font-semibold text-white mb-3">Key Responsibilities</h4>
+                <h4 className="text-lg font-semibold text-slate-900 mb-3">Key Responsibilities</h4>
                 <ul className="space-y-2">
                   {[
                     'Project coordination and team leadership',
@@ -147,7 +147,7 @@ const Patents = () => {
                     'Patent drafting and filing',
                     'Deep learning model development and optimization',
                   ].map((resp) => (
-                    <li key={resp} className="flex items-center gap-3 text-gray-400">
+                    <li key={resp} className="flex items-center gap-3 text-slate-500">
                       <motion.div
                         whileHover={{ scale: 1.2 }}
                         className="w-2 h-2 bg-green-400 rounded-full flex-shrink-0"

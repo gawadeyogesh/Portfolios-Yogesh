@@ -5,6 +5,7 @@ import { useInView } from 'react-intersection-observer'
 import { Mail, Phone, MapPin, Github, Linkedin, ExternalLink, Download } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import emailjs from '@emailjs/browser'
+import { socialLinks } from '@/lib/site'
 
 const Contact = () => {
   const { ref, inView } = useInView({
@@ -104,12 +105,12 @@ const Contact = () => {
   const socials = [
     {
       icon: Linkedin,
-      href: 'https://linkedin.com/in/yogesh-gavade-a08390260',
+      href: socialLinks.linkedin,
       label: 'LinkedIn',
     },
     {
       icon: Github,
-      href: 'https://github.com/yogeshgawade798',
+      href: socialLinks.github,
       label: 'GitHub',
     },
   ]
@@ -125,15 +126,15 @@ const Contact = () => {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.h2
+            <motion.h1
               className="text-5xl md:text-6xl font-bold text-gradient mb-4"
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               Let's Collaborate
-            </motion.h2>
+            </motion.h1>
             <div className="w-32 h-1 bg-gradient-to-r from-primary-500 via-blue-500 to-cyan-500 mx-auto rounded-full" />
-            <p className="text-gray-400 mt-4">Reach Out • Start a Conversation • Build Together</p>
+            <p className="text-slate-500 mt-4">Reach Out • Start a Conversation • Build Together</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-12">
@@ -156,11 +157,11 @@ const Contact = () => {
                       whileHover={{ scale: 1.15, rotate: 10 }}
                       className="p-3 bg-primary-500/20 rounded-lg flex-shrink-0 group-hover:bg-primary-500/30 transition-colors"
                     >
-                      <Icon size={24} className="text-primary-300" />
+                      <Icon size={24} className="text-primary-700" />
                     </motion.div>
                     <div className="flex-1">
-                      <p className="text-sm md:text-base font-semibold text-primary-300">{method.label}</p>
-                      <p className="text-base md:text-lg font-bold text-white">{method.value}</p>
+                      <p className="text-sm md:text-base font-semibold text-primary-700">{method.label}</p>
+                      <p className="text-base md:text-lg font-bold text-slate-900">{method.value}</p>
                     </div>
                   </motion.a>
                 )
@@ -168,7 +169,7 @@ const Contact = () => {
 
               {/* Social Links */}
               <motion.div variants={itemVariants} className="pt-8 border-t-2 border-primary-500/30">
-                <h3 className="text-lg font-semibold text-primary-300 mb-6">Connect With Me</h3>
+                <h3 className="text-lg font-semibold text-primary-700 mb-6">Connect With Me</h3>
                 <div className="flex gap-4 flex-wrap">
                   {socials.map((social) => {
                     const Icon = social.icon
@@ -180,9 +181,9 @@ const Contact = () => {
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.15, y: -5 }}
                         whileTap={{ scale: 0.95 }}
-                        className="w-14 h-14 bg-gradient-to-br from-primary-500/20 to-blue-500/20 border-2 border-primary-500/40 rounded-lg flex items-center justify-center text-primary-300 hover:text-white hover:border-primary-500 transition-all shadow-lg hover:shadow-primary-500/30 group"
+                        className="w-14 h-14 bg-gradient-to-br from-primary-500/20 to-blue-500/20 border-2 border-primary-500/40 rounded-lg flex items-center justify-center text-primary-700 hover:text-primary-900 hover:border-primary-500 transition-all shadow-lg hover:shadow-primary-500/30 group"
                       >
-                        <Icon size={24} className="group-hover:text-primary-300" />
+                        <Icon size={24} className="group-hover:text-primary-700" />
                       </motion.a>
                     )
                   })}
@@ -197,7 +198,7 @@ const Contact = () => {
               className="space-y-4"
             >
               <div>
-                <label className="block text-sm font-semibold text-primary-400 mb-2">
+                <label className="block text-sm font-semibold text-primary-600 mb-2">
                   Name *
                 </label>
                 <motion.input
@@ -206,13 +207,13 @@ const Contact = () => {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 bg-dark-surface border border-dark-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 transition-colors"
+                  className="w-full px-4 py-3 bg-dark-surface border border-dark-border rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:border-primary-500/50 transition-colors"
                   placeholder="Your name"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-primary-400 mb-2">
+                <label className="block text-sm font-semibold text-primary-600 mb-2">
                   Email *
                 </label>
                 <motion.input
@@ -221,13 +222,13 @@ const Contact = () => {
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 bg-dark-surface border border-dark-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 transition-colors"
+                  className="w-full px-4 py-3 bg-dark-surface border border-dark-border rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:border-primary-500/50 transition-colors"
                   placeholder="your@email.com"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-primary-400 mb-2">
+                <label className="block text-sm font-semibold text-primary-600 mb-2">
                   Subject *
                 </label>
                 <motion.input
@@ -236,13 +237,13 @@ const Contact = () => {
                   required
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-4 py-3 bg-dark-surface border border-dark-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 transition-colors"
+                  className="w-full px-4 py-3 bg-dark-surface border border-dark-border rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:border-primary-500/50 transition-colors"
                   placeholder="Subject"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-primary-400 mb-2">
+                <label className="block text-sm font-semibold text-primary-600 mb-2">
                   Message *
                 </label>
                 <motion.textarea
@@ -250,7 +251,7 @@ const Contact = () => {
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 bg-dark-surface border border-dark-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 transition-colors resize-none"
+                  className="w-full px-4 py-3 bg-dark-surface border border-dark-border rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:border-primary-500/50 transition-colors resize-none"
                   rows={5}
                   placeholder="Your message..."
                 />
@@ -271,7 +272,7 @@ const Contact = () => {
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-green-500/20 border border-green-500/50 rounded-lg text-green-300 text-center"
+                  className="p-4 bg-green-500/20 border border-green-500/50 rounded-lg text-green-700 text-center"
                 >
                   ✅ Message sent successfully! We'll contact you soon.
                 </motion.div>
@@ -281,7 +282,7 @@ const Contact = () => {
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-center"
+                  className="p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-700 text-center"
                 >
                   ❌ Error sending message. Please try again or email directly.
                 </motion.div>

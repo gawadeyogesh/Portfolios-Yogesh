@@ -14,7 +14,7 @@ const Footer = () => {
           transition={{ duration: 0.8 }}
           className="text-center"
         >
-          <p className="text-lg md:text-xl font-semibold text-white">
+          <p className="text-lg md:text-xl font-semibold text-slate-900">
             © {currentYear} Yogesh Gavade. All rights reserved.
           </p>
         </motion.div>

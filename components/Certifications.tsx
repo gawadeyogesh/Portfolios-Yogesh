@@ -18,6 +18,7 @@ const Certifications = () => {
       description: 'Top 2% of 16,000+ participants in NPTEL Java course',
       gradientFrom: '#eab308',
       gradientTo: '#f97316',
+      textColor: '#a16207',
     },
     {
       icon: BookOpen,
@@ -26,6 +27,7 @@ const Certifications = () => {
       description: 'NPTEL certification in ML fundamentals and algorithms',
       gradientFrom: '#a855f7',
       gradientTo: '#ec4899',
+      textColor: '#7e22ce',
     },
     {
       icon: Cloud,
@@ -34,6 +36,7 @@ const Certifications = () => {
       description: 'Professional certification in Oracle Cloud Infrastructure',
       gradientFrom: '#ef4444',
       gradientTo: '#f43f5e',
+      textColor: '#b91c1c',
     },
     {
       icon: Cloud,
@@ -42,6 +45,7 @@ const Certifications = () => {
       description: 'Advanced certification in Generative AI technologies',
       gradientFrom: '#3b82f6',
       gradientTo: '#06b6d4',
+      textColor: '#1d4ed8',
     },
     {
       icon: Target,
@@ -50,6 +54,7 @@ const Certifications = () => {
       description: 'National-level hackathon participation and problem-solving',
       gradientFrom: '#22c55e',
       gradientTo: '#10b981',
+      textColor: '#15803d',
     },
     {
       icon: Trophy,
@@ -58,6 +63,7 @@ const Certifications = () => {
       description: 'Best Outgoing Student - Computer Science & Engineering',
       gradientFrom: '#6366f1',
       gradientTo: '#3b82f6',
+      textColor: '#4338ca',
     },
   ]
 
@@ -91,15 +97,15 @@ const Certifications = () => {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.h2
+            <motion.h1
               className="text-5xl md:text-6xl font-bold text-gradient mb-4"
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               Excellence Recognized
-            </motion.h2>
+            </motion.h1>
             <div className="w-32 h-1 bg-gradient-to-r from-primary-500 via-blue-500 to-cyan-500 mx-auto rounded-full" />
-            <p className="text-gray-400 mt-4">Top Performer • Certified Expert • Award Winner</p>
+            <p className="text-slate-500 mt-4">Top Performer • Certified Expert • Award Winner</p>
           </motion.div>
 
           {/* Certifications Grid */}
@@ -136,18 +142,14 @@ const Certifications = () => {
                   </motion.div>
 
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-white mb-2">{cert.title}</h3>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">{cert.title}</h3>
                   <p
-                    className="text-sm font-semibold bg-clip-text text-transparent mb-3"
-                    style={{
-                      background: `linear-gradient(to right, ${cert.gradientFrom}, ${cert.gradientTo})`,
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent'
-                    }}
+                    className="text-sm font-semibold mb-3"
+                    style={{ color: cert.textColor }}
                   >
                     {cert.issuer}
                   </p>
-                  <p className="text-gray-400 text-sm">{cert.description}</p>
+                  <p className="text-slate-500 text-sm">{cert.description}</p>
 
                   {/* Hover effect */}
                   <motion.div

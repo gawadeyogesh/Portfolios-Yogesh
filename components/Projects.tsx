@@ -25,7 +25,7 @@ const Projects = () => {
       badge: 'Final Year Project',
       description: 'AI-powered traffic sign recognition system using CNN and RL-GAN for damaged sign reconstruction. Published Indian Utility Patent (Application No. 202621072786).',
       tech: ['Python', 'TensorFlow', 'CNN', 'GAN', 'OpenCV', 'Keras'],
-      link: '#patents',
+      link: '/patents',
       gradientFrom: '#a855f7',
       gradientTo: '#ec4899',
     },
@@ -93,15 +93,15 @@ const Projects = () => {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.h2
+            <motion.h1
               className="text-5xl md:text-6xl font-bold text-gradient mb-4"
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               Showcase of Innovation
-            </motion.h2>
+            </motion.h1>
             <div className="w-32 h-1 bg-gradient-to-r from-primary-500 via-blue-500 to-cyan-500 mx-auto rounded-full" />
-            <p className="text-gray-400 mt-4">Real-World Solutions • Production-Ready Code • Proven Impact</p>
+            <p className="text-slate-500 mt-4">Real-World Solutions • Production-Ready Code • Proven Impact</p>
           </motion.div>
 
           {/* Projects Grid */}
@@ -143,7 +143,7 @@ const Projects = () => {
 
                 {/* Content */}
                 <div className="p-6">
-                  <p className="text-gray-400 text-sm mb-4 leading-relaxed">
+                  <p className="text-slate-500 text-sm mb-4 leading-relaxed">
                     {project.description}
                   </p>
 
@@ -152,7 +152,7 @@ const Projects = () => {
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="text-xs px-2 py-1 bg-dark-bg border border-dark-border rounded text-gray-300"
+                        className="text-xs px-2 py-1 bg-dark-bg border border-dark-border rounded text-slate-600"
                       >
                         {tech}
                       </span>
@@ -166,7 +166,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.05 }}
-                      className="inline-flex items-center gap-2 text-primary-400 hover:text-primary-300 transition-colors"
+                      className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 transition-colors"
                     >
                       <ExternalLink size={16} />
                       <span className="text-sm">View Project</span>

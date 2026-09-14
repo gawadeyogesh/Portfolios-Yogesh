@@ -1,0 +1,14 @@
+import type { MetadataRoute } from 'next'
+import { routes, siteUrl } from '@/lib/site'
+
+/** Generates /sitemap.xml — submit this URL in Google Search Console. */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date()
+
+  return routes.map((route) => ({
+    url: `${siteUrl}${route.path}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }))
+}

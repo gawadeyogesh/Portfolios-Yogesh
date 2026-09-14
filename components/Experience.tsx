@@ -82,15 +82,15 @@ const Experience = () => {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.h2
+            <motion.h1
               className="text-5xl md:text-6xl font-bold text-gradient mb-4"
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               Professional Journey
-            </motion.h2>
+            </motion.h1>
             <div className="w-32 h-1 bg-gradient-to-r from-primary-500 via-blue-500 to-cyan-500 mx-auto rounded-full" />
-            <p className="text-gray-400 mt-4">From Innovation to Implementation • Tech-Driven Solutions</p>
+            <p className="text-slate-500 mt-4">From Innovation to Implementation • Tech-Driven Solutions</p>
           </motion.div>
 
           {/* Timeline */}
@@ -120,7 +120,7 @@ const Experience = () => {
                       whileHover={{ scale: 1.2 }}
                       className="absolute left-0 md:left-1/2 w-8 h-8 bg-dark-bg border-4 border-primary-500 rounded-full top-0 flex items-center justify-center md:transform md:-translate-x-1/2 -translate-x-1/2"
                     >
-                      <Icon size={16} className="text-primary-400" />
+                      <Icon size={16} className="text-primary-600" />
                     </motion.div>
 
                     {/* Content */}
@@ -130,13 +130,13 @@ const Experience = () => {
                         index % 2 === 0 ? 'md:text-right md:pr-8' : 'md:text-left md:pl-8 md:col-start-2'
                       }`}
                     >
-                      <div className="text-primary-400 font-semibold mb-2">{exp.date}</div>
-                      <h3 className="text-2xl font-bold text-white mb-1">{exp.title}</h3>
-                      <p className="text-blue-400 mb-4">{exp.company}</p>
+                      <div className="text-primary-600 font-semibold mb-2">{exp.date}</div>
+                      <h3 className="text-2xl font-bold text-slate-900 mb-1">{exp.title}</h3>
+                      <p className="text-blue-600 mb-4">{exp.company}</p>
 
                       <ul className="space-y-2">
                         {exp.description.map((item) => (
-                          <li key={item} className="text-gray-400 text-sm">
+                          <li key={item} className="text-slate-500 text-sm">
                             • {item}
                           </li>
                         ))}

@@ -5,6 +5,7 @@ import { Download, Github, Linkedin, Mail } from 'lucide-react'
 import Image from 'next/image'
 import emailjs from '@emailjs/browser'
 import { useEffect } from 'react'
+import { person, socialLinks } from '@/lib/site'
 
 const Hero = () => {
   useEffect(() => {
@@ -80,7 +81,7 @@ const Hero = () => {
                 transition={{ duration: 2, repeat: Infinity }}
                 className="w-2 h-2 bg-primary-400 rounded-full"
               />
-              <span className="text-primary-300 text-sm font-medium">Welcome to my portfolio</span>
+              <span className="text-primary-700 text-sm font-medium">Welcome to my portfolio</span>
             </motion.div>
 
             {/* Main Name - LARGE & PROMINENT */}
@@ -91,19 +92,19 @@ const Hero = () => {
               <motion.h1
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="text-4xl md:text-5xl font-black leading-tight text-white drop-shadow-lg"
+                className="text-4xl md:text-5xl font-black leading-tight text-slate-900"
               >
                 Gavade Yogesh
               </motion.h1>
 
               <motion.h2
-                className="text-xl md:text-2xl font-bold text-cyan-300"
+                className="text-xl md:text-2xl font-bold text-cyan-700"
               >
                 AI/ML & R&D Expert
               </motion.h2>
 
               <motion.p
-                className="text-sm md:text-base text-gray-200 font-semibold pt-2"
+                className="text-sm md:text-base text-slate-700 font-semibold pt-2"
               >
                 Full Stack Development Specialist | Software Innovation Leader
               </motion.p>
@@ -118,10 +119,10 @@ const Hero = () => {
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(96, 165, 250, 0.05))'}} />
                 <div className="relative space-y-2">
-                  <p className="text-lg md:text-xl font-bold text-primary-300">
+                  <p className="text-lg md:text-xl font-bold text-primary-700">
                     AI/ML & R&D Professional
                   </p>
-                  <p className="text-sm md:text-base text-blue-200 font-medium">
+                  <p className="text-sm md:text-base text-blue-700 font-medium">
                     Software & Full Stack Development
                   </p>
                 </div>
@@ -134,10 +135,10 @@ const Hero = () => {
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(74, 222, 128, 0.05))'}} />
                 <div className="relative space-y-2">
-                  <p className="text-lg md:text-xl font-bold text-emerald-300">
+                  <p className="text-lg md:text-xl font-bold text-emerald-700">
                     Published Patent Author
                   </p>
-                  <p className="text-sm md:text-base text-emerald-100 font-medium">
+                  <p className="text-sm md:text-base text-emerald-800 font-medium">
                     Indian Utility Patent - Road Sign Recognition
                   </p>
                 </div>
@@ -150,10 +151,10 @@ const Hero = () => {
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.05))'}} />
                 <div className="relative space-y-2">
-                  <p className="text-lg md:text-xl font-bold text-purple-300">
+                  <p className="text-lg md:text-xl font-bold text-purple-700">
                     Technical Expertise
                   </p>
-                  <p className="text-sm md:text-base text-purple-100 font-medium">
+                  <p className="text-sm md:text-base text-purple-800 font-medium">
                     Computer Vision, Machine Learning, Java, Python, SQL, Next.js
                   </p>
                 </div>
@@ -166,11 +167,11 @@ const Hero = () => {
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(6, 182, 212, 0.08))'}} />
                 <div className="relative space-y-2">
-                  <p className="text-xs md:text-sm font-semibold text-gray-300 uppercase tracking-wider">Currently at</p>
-                  <p className="text-lg md:text-xl font-bold text-blue-200">
+                  <p className="text-xs md:text-sm font-semibold text-slate-600 uppercase tracking-wider">Currently at</p>
+                  <p className="text-lg md:text-xl font-bold text-blue-700">
                     Ajinkya Chemtech Private Limited
                   </p>
-                  <p className="text-sm md:text-base text-gray-300">
+                  <p className="text-sm md:text-base text-slate-600">
                     Technical Support Executive - AI/ML Development
                   </p>
                 </div>
@@ -183,7 +184,7 @@ const Hero = () => {
               className="flex flex-col sm:flex-row gap-4 pt-4"
             >
               <motion.a
-                href="#contact"
+                href="/contact"
                 whileHover={{ y: -3, boxShadow: '0 20px 40px rgba(59, 130, 246, 0.4)' }}
                 whileTap={{ scale: 0.95 }}
                 className="px-7 py-3 bg-gradient-to-r from-primary-500 to-blue-500 rounded-xl font-semibold text-sm md:text-base text-white hover:shadow-xl transition-all duration-300"
@@ -196,7 +197,7 @@ const Hero = () => {
                 onClick={handleResumeDownload}
                 whileHover={{ y: -3, boxShadow: '0 20px 40px rgba(59, 130, 246, 0.2)' }}
                 whileTap={{ scale: 0.95 }}
-                className="px-7 py-3 border-2 border-primary-500 rounded-xl font-semibold text-sm md:text-base text-primary-300 bg-primary-500/5 hover:bg-primary-500/10 transition-all duration-300 flex items-center justify-center gap-2"
+                className="px-7 py-3 border-2 border-primary-500 rounded-xl font-semibold text-sm md:text-base text-primary-700 bg-primary-500/5 hover:bg-primary-500/10 transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <Download size={18} /> Download Resume
               </motion.a>
@@ -208,9 +209,9 @@ const Hero = () => {
               className="flex gap-3 pt-4"
             >
               {[
-                { icon: Linkedin, href: 'https://linkedin.com/in/yogesh-gavade-a08390260', label: 'LinkedIn', color: 'from-blue-500/20 to-blue-500/5' },
-                { icon: Github, href: 'https://github.com/yogeshgawade798', label: 'GitHub', color: 'from-slate-500/20 to-slate-500/5' },
-                { icon: Mail, href: 'mailto:yogeshgawade798@gmail.com', label: 'Email', color: 'from-red-500/20 to-red-500/5' },
+                { icon: Linkedin, href: socialLinks.linkedin, label: 'LinkedIn', color: 'from-blue-500/20 to-blue-500/5' },
+                { icon: Github, href: socialLinks.github, label: 'GitHub', color: 'from-slate-500/20 to-slate-500/5' },
+                { icon: Mail, href: `mailto:${person.email}`, label: 'Email', color: 'from-red-500/20 to-red-500/5' },
               ].map((social) => {
                 const Icon = social.icon
                 return (
@@ -221,7 +222,7 @@ const Hero = () => {
                     rel="noopener noreferrer"
                     whileHover={{ y: -5, scale: 1.15 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`w-12 h-12 rounded-lg border border-primary-500/30 flex items-center justify-center text-primary-300 hover:text-white transition-all duration-300 hover:shadow-lg`}
+                    className={`w-12 h-12 rounded-lg border border-primary-500/30 flex items-center justify-center text-primary-700 hover:text-primary-900 transition-all duration-300 hover:shadow-lg`}
                     style={{background: `linear-gradient(135deg, var(--tw-gradient-stops))`}}
                   >
                     <Icon size={20} />

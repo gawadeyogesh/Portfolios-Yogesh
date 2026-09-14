@@ -78,15 +78,15 @@ const Skills = () => {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.h2
+            <motion.h1
               className="text-5xl md:text-6xl font-bold text-gradient mb-4"
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               Technical Arsenal
-            </motion.h2>
+            </motion.h1>
             <div className="w-32 h-1 bg-gradient-to-r from-primary-500 via-blue-500 to-cyan-500 mx-auto rounded-full" />
-            <p className="text-gray-400 mt-4">50+ Skills Across 6 Expert Categories • Industry-Leading Technologies</p>
+            <p className="text-slate-500 mt-4">50+ Skills Across 6 Expert Categories • Industry-Leading Technologies</p>
           </motion.div>
 
           {/* Skills Grid */}
@@ -109,7 +109,7 @@ const Skills = () => {
                   }}
                 />
 
-                <h3 className="text-xl font-bold text-primary-400 mb-4">{category.title}</h3>
+                <h3 className="text-xl font-bold text-primary-600 mb-4">{category.title}</h3>
 
                 {/* Skills tags */}
                 <div className="flex flex-wrap gap-2">
@@ -117,7 +117,7 @@ const Skills = () => {
                     <motion.span
                       key={skill}
                       whileHover={{ scale: 1.05 }}
-                      className="px-3 py-1 bg-opacity-10 border border-gray-500/30 rounded-full text-sm text-gray-300 hover:border-gray-300 transition-all cursor-pointer"
+                      className="px-3 py-1 bg-opacity-10 border border-gray-500/30 rounded-full text-sm text-slate-600 hover:border-gray-300 transition-all cursor-pointer"
                       style={{
                         backgroundImage: `linear-gradient(135deg, ${category.gradientFrom}20, ${category.gradientTo}20)`,
                         backgroundColor: 'transparent'

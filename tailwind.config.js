@@ -20,10 +20,12 @@ module.exports = {
           800: '#075985',
           900: '#0c3d66',
         },
+        // Light theme surfaces. Key names kept as `dark.*` so existing
+        // bg-dark-surface / border-dark-border classes keep working.
         dark: {
-          bg: '#0a0e27',
-          surface: '#1a1f3a',
-          border: '#2d3748',
+          bg: '#ffffff',
+          surface: '#f8fafc',
+          border: '#e2e8f0',
         },
       },
       animation: {

@@ -40,30 +40,30 @@ const About = () => {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.h2
+            <motion.h1
               className="text-5xl md:text-6xl font-bold text-gradient mb-4"
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               About Professional
-            </motion.h2>
+            </motion.h1>
             <div className="w-32 h-1 bg-gradient-to-r from-primary-500 via-blue-500 to-cyan-500 mx-auto rounded-full" />
-            <p className="text-gray-400 mt-4">Passionate Innovator • Published Patent Author • Excellence Seeker</p>
+            <p className="text-slate-500 mt-4">Passionate Innovator • Published Patent Author • Excellence Seeker</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* About Content */}
             <motion.div variants={itemVariants} className="space-y-6">
-              <p className="text-lg text-gray-300 leading-relaxed">
-                I'm an <span className="text-primary-400 font-semibold">AI/ML & R&D Professional</span> with expertise in Software and Full Stack Development, currently working as <span className="text-primary-400 font-semibold">Technical Support Executive at Ajinkya Chemtech Private Limited</span>, delivering innovative technology solutions.
+              <p className="text-lg text-slate-600 leading-relaxed">
+                I'm an <span className="text-primary-600 font-semibold">AI/ML & R&D Professional</span> with expertise in Software and Full Stack Development, currently working as <span className="text-primary-600 font-semibold">Technical Support Executive at Ajinkya Chemtech Private Limited</span>, delivering innovative technology solutions.
               </p>
 
-              <p className="text-lg text-gray-300 leading-relaxed">
-                My core competencies span <span className="text-primary-400 font-semibold">Computer Vision, Machine Learning, and Patent & Technology Innovation</span>. I design and implement intelligent AI/ML systems using deep learning frameworks, develop full-stack applications with Next.js, and leverage languages like Java, Python, and SQL for scalable backend solutions.
+              <p className="text-lg text-slate-600 leading-relaxed">
+                My core competencies span <span className="text-primary-600 font-semibold">Computer Vision, Machine Learning, and Patent & Technology Innovation</span>. I design and implement intelligent AI/ML systems using deep learning frameworks, develop full-stack applications with Next.js, and leverage languages like Java, Python, and SQL for scalable backend solutions.
               </p>
 
-              <p className="text-lg text-gray-300 leading-relaxed">
-                As a <span className="text-primary-400 font-semibold">published patent author</span> (Indian Utility Patent - Application No. 202621072786) and <span className="text-primary-400 font-semibold">NPTEL Java Gold Medalist</span> (Top 2%), I combine academic excellence with practical innovation to solve real-world problems through cutting-edge technology.
+              <p className="text-lg text-slate-600 leading-relaxed">
+                As a <span className="text-primary-600 font-semibold">published patent author</span> (Indian Utility Patent - Application No. 202621072786) and <span className="text-primary-600 font-semibold">NPTEL Java Gold Medalist</span> (Top 2%), I combine academic excellence with practical innovation to solve real-world problems through cutting-edge technology.
               </p>
 
               {/* Key Points */}
@@ -77,9 +77,9 @@ const About = () => {
                   <motion.div
                     key={point}
                     whileHover={{ x: 5 }}
-                    className="flex items-center gap-3 text-gray-300"
+                    className="flex items-center gap-3 text-slate-600"
                   >
-                    <CheckCircle size={20} className="text-primary-400 flex-shrink-0" />
+                    <CheckCircle size={20} className="text-primary-600 flex-shrink-0" />
                     <span>{point}</span>
                   </motion.div>
                 ))}
@@ -111,8 +111,8 @@ const About = () => {
                   whileHover={{ y: -5, boxShadow: '0 0 30px rgba(14, 165, 233, 0.2)' }}
                   className="bg-gradient-to-r from-primary-500/10 to-blue-500/10 border border-primary-500/30 rounded-lg p-4 hover:border-primary-500/60 transition-all"
                 >
-                  <h3 className="text-lg font-semibold text-primary-400 mb-2">{box.title}</h3>
-                  <p className="text-gray-400 text-sm whitespace-pre-line">{box.desc}</p>
+                  <h3 className="text-lg font-semibold text-primary-600 mb-2">{box.title}</h3>
+                  <p className="text-slate-500 text-sm whitespace-pre-line">{box.desc}</p>
                 </motion.div>
               ))}
             </motion.div>
