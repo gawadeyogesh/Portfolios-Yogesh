@@ -19,7 +19,7 @@ export const person = {
   jobTitle: 'AI/ML & R&D Professional',
   headline: 'AI/ML & R&D Professional | Software & Full Stack Development',
   email: 'yogeshgawade798@gmail.com',
-  /** Inbox that receives contact-form messages (via FormSubmit). */
+  /** Inbox that receives contact-form messages (via Web3Forms). */
   contactInbox: 'gavade.nextgen@gmail.com',
   phone: '+91-7020380723',
   city: 'Solapur',
@@ -29,6 +29,13 @@ export const person = {
   university: 'Tatyasaheb Kore Institute of Engineering and Technology',
   image: `${siteUrl}/profile.jpeg`,
 } as const
+
+/**
+ * Web3Forms access key for the contact form. It is tied to person.contactInbox
+ * and is meant to be public (it can only send mail *to* that inbox).
+ * Manage it at https://web3forms.com.
+ */
+export const web3formsKey = 'a2ff8492-11f2-4427-ba1a-cb951f34b596'
 
 /**
  * `sameAs` is the field Google uses to link this site to your other profiles.

@@ -4,15 +4,13 @@ import { useState } from 'react'
 import { Download, Mail, MapPin, Phone } from 'lucide-react'
 import { Reveal, Section } from './ui'
 import { socials } from './SocialLinks'
-import { person } from '@/lib/site'
+import { person, web3formsKey } from '@/lib/site'
 
 /*
- * Messages are delivered by FormSubmit (https://formsubmit.co) to
- * person.contactInbox — no account or API key needed. The very first
- * submission sends an "Activate Form" email to that inbox; click it once and
- * every message after that is forwarded.
+ * Messages are delivered by Web3Forms (https://web3forms.com) to
+ * person.contactInbox, using the public access key in lib/site.ts.
  */
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${person.contactInbox}`
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit'
 
 const inputClass =
   'w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/50'
@@ -28,7 +26,7 @@ function ContactForm() {
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     // Hidden honeypot field: bots fill it, people don't.
-    if ((e.currentTarget.elements.namedItem('_honey') as HTMLInputElement)?.value) return
+    if ((e.currentTarget.elements.namedItem('botcheck') as HTMLInputElement)?.checked) return
 
     setStatus('sending')
     setErrorDetail('')
@@ -37,17 +35,17 @@ function ContactForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: web3formsKey,
+          subject: `Portfolio contact: ${form.subject}`,
+          from_name: `${form.name} via Portfolio`,
           name: form.name,
           email: form.email,
-          subject: form.subject,
+          replyto: form.email,
           message: form.message,
-          _subject: `Portfolio contact: ${form.subject}`,
-          _replyto: form.email,
-          _template: 'table',
         }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || `HTTP ${res.status}`)
+      if (!res.ok || data.success !== true) throw new Error(data.message || `HTTP ${res.status}`)
       setStatus('sent')
       setForm({ name: '', email: '', subject: '', message: '' })
     } catch (err) {
@@ -60,7 +58,7 @@ function ContactForm() {
   return (
     <form onSubmit={submit} className="card space-y-4 p-6">
       <h3 className="text-xl font-semibold">Send a message</h3>
-      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <input type="checkbox" name="botcheck" tabIndex={-1} className="hidden" aria-hidden />
       <div className="grid gap-4 sm:grid-cols-2">
         <input required placeholder="Your name" value={form.name} onChange={update('name')} className={inputClass} aria-label="Name" />
         <input required type="email" placeholder="your@email.com" value={form.email} onChange={update('email')} className={inputClass} aria-label="Email" />
