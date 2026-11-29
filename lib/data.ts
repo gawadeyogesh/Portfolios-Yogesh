@@ -73,18 +73,6 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: 'Valayantra',
-    short: 'VY',
-    role: 'Project Lead & Mentor (previously Frontend Developer)',
-    period: 'Present',
-    location: 'Sangli, Maharashtra',
-    bullets: [
-      'Built the **frontend of valayantra.com** with React, Vite and Tailwind CSS — services, projects showcase, internship & project applications, device store and login',
-      'Now **leading the project** as Project Lead, planning features and guiding its ongoing development',
-      '**Mentoring** the team working on Valayantra’s web platform and engineering projects',
-    ],
-  },
-  {
     company: 'Ajinkya Chemtech Private Limited',
     short: 'AC',
     role: 'Technical Support Executive & AI/ML Engineer',
@@ -101,7 +89,7 @@ export const experience: Experience[] = [
     company: 'Ramscript Private Limited',
     short: 'RS',
     role: 'Backend Developer',
-    period: 'January 2026 – Recent',
+    period: 'Jan 2026 – Jul 2026',
     location: 'India',
     bullets: [
       'Built the full production backend for **Equifiz** (equifiz.com), a live stock, fund & IPO research platform for Indian investors',
