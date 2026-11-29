@@ -20,6 +20,7 @@ const inputClass =
 function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [errorDetail, setErrorDetail] = useState('')
 
   const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [k]: e.target.value })
@@ -30,6 +31,7 @@ function ContactForm() {
     if ((e.currentTarget.elements.namedItem('_honey') as HTMLInputElement)?.value) return
 
     setStatus('sending')
+    setErrorDetail('')
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
@@ -50,6 +52,7 @@ function ContactForm() {
       setForm({ name: '', email: '', subject: '', message: '' })
     } catch (err) {
       console.error('Contact form error:', err)
+      setErrorDetail(err instanceof Error ? err.message : String(err))
       setStatus('error')
     }
   }
@@ -76,6 +79,7 @@ function ContactForm() {
         <p className="text-sm text-red-600">
           Couldn’t send the message. Please email me directly at{' '}
           <a href={`mailto:${person.contactInbox}`} className="underline">{person.contactInbox}</a>.
+          {errorDetail && <span className="mt-1 block text-xs opacity-80">Reason: {errorDetail}</span>}
         </p>
       )}
     </form>
