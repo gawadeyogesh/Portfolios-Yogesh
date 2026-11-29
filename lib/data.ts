@@ -8,14 +8,14 @@ export const tagline =
 
 export const intro = [
   'I’m an **AI/ML & R&D professional** working at **Ajinkya Chemtech Private Limited**, where I build AI/ML solutions, backend APIs and intelligent automation for enterprise clients.',
-  'Before that I was a **Backend Developer at Ramscript**, shipping FinTech products like **Equifiz** and **Valayantra** with Node.js, Next.js, PostgreSQL, RabbitMQ and Redis. I’m a **published Indian Utility Patent** author and an **NPTEL Java Gold Medalist (Top 2%)**.',
+  'Before that I was a **Backend Developer at Ramscript**, where I built the production backend for **Equifiz**, a live stock & fund research platform. I also built the frontend of **Valayantra**, an engineering solutions company, where I now lead the project as **Project Lead & Mentor**. I’m a **published Indian Utility Patent** author and an **NPTEL Java Gold Medalist (Top 2%)**.',
 ]
 
 export const stats = [
   { value: '9.13', label: 'CGPA', caption: 'B.Tech Computer Science & Engineering' },
   { value: 'Top 2%', label: 'NPTEL Java Gold Medal', caption: 'Out of 16,000+ participants' },
   { value: '1', label: 'Published Patent', caption: 'Indian Utility Patent · Road Sign AI' },
-  { value: '2', label: 'Live FinTech Products', caption: 'Equifiz & Valayantra' },
+  { value: '2', label: 'Live Production Websites', caption: 'Equifiz backend · Valayantra frontend' },
   { value: '6', label: 'Certifications & Awards', caption: 'IIT Madras, Oracle, NPTEL & more' },
   { value: '6', label: 'Projects Built', caption: 'FinTech, AI/ML & automation' },
 ]
@@ -73,6 +73,18 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    company: 'Valayantra',
+    short: 'VY',
+    role: 'Project Lead & Mentor (previously Frontend Developer)',
+    period: 'Present',
+    location: 'Sangli, Maharashtra',
+    bullets: [
+      'Built the **frontend of valayantra.com** with React, Vite and Tailwind CSS — services, projects showcase, internship & project applications, device store and login',
+      'Now **leading the project** as Project Lead, planning features and guiding its ongoing development',
+      '**Mentoring** the team working on Valayantra’s web platform and engineering projects',
+    ],
+  },
+  {
     company: 'Ajinkya Chemtech Private Limited',
     short: 'AC',
     role: 'Technical Support Executive & AI/ML Engineer',
@@ -96,7 +108,7 @@ export const experience: Experience[] = [
       'Built **REST APIs and automation workflows** with Node.js, Next.js, Prisma ORM, PostgreSQL and MongoDB',
       'Developed FinTech modules: **portfolio, holdings, trades, alerts and market analysis**',
       'Implemented **real-time updates** using RabbitMQ, Redis, WebSocket and Docker',
-      'Also worked on **Valayantra**, a Telegram bot and OCR automation; integrated Clerk auth for secure user data',
+      'Also built a Telegram bot and OCR automation; integrated **Clerk auth** for secure user data',
     ],
   },
 ]
@@ -153,6 +165,33 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'valayantra',
+    title: 'Valayantra — Engineering Solutions Platform',
+    description:
+      'Website and web platform for Valayantra, a technology company delivering IoT, AI/ML, robotics and software solutions, internships and engineering projects for students and businesses. I built the frontend and now lead the project as Project Lead & Mentor.',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'Auth / Login', 'Admin Panel'],
+    badges: ['Live in Production', 'Frontend Developer', 'Project Lead & Mentor'],
+    link: 'https://www.valayantra.com',
+    featured: {
+      tagline: 'Innovating Engineering Solutions for the Future — IoT · AI/ML · Robotics',
+      role: 'Frontend Developer → Project Lead & Mentor (ongoing)',
+      contributions: [
+        'Built the **complete frontend** of valayantra.com with **React, Vite and Tailwind CSS**, fully responsive across devices',
+        'Developed the **services, projects showcase, internship and project application** flows',
+        'Implemented the **device store, user login and admin** sections of the platform',
+        'Now **leading the project and mentoring the team**, guiding its continued development and new features',
+      ],
+      modules: [
+        { name: 'Services Hub', detail: 'Internship programs, product engineering, company products and device sales' },
+        { name: 'Internship Programs', detail: 'Industry training in C, C++, Python, Java, AI and ML with online applications' },
+        { name: 'Projects & Solutions', detail: 'Student and business project requests from concept to working device' },
+        { name: 'Buy the Device', detail: 'Store for electronics components, sensors and microcontrollers' },
+        { name: 'Our Work Showcase', detail: 'IoT, robotics and automation projects with status, category and details' },
+        { name: 'Login & Admin', detail: 'User accounts plus an admin area for managing the platform' },
+      ],
+    },
+  },
+  {
     slug: 'road-sign-recognition',
     title: 'Road Sign Recognition System',
     description:
@@ -176,14 +215,6 @@ export const projects: Project[] = [
       'Telegram bots, OCR automation workflows and news automation for real-time data processing and notifications.',
     tech: ['Node.js', 'Telegram API', 'OCR', 'RabbitMQ'],
     badges: ['Production'],
-  },
-  {
-    slug: 'valayantra',
-    title: 'Valayantra',
-    description:
-      'FinTech platform with advanced portfolio analytics and investment management features.',
-    tech: ['Next.js', 'React', 'Backend APIs', 'Database Design'],
-    badges: ['FinTech Product'],
   },
   {
     slug: 'dsa',
