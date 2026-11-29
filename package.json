@@ -10,25 +10,24 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "framer-motion": "^10.16.16",
+    "lucide-react": "^0.293.0",
+    "next": "^14.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "next": "^14.0.0",
-    "framer-motion": "^10.16.16",
     "react-icons": "^4.12.0",
-    "lucide-react": "^0.293.0",
-    "tailwind-merge": "^2.2.0",
     "react-intersection-observer": "^9.8.1",
-    "@emailjs/browser": "^4.2.0"
+    "tailwind-merge": "^2.2.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.0",
+    "@types/node": "^20.19.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
-    "@types/node": "^20.19.0",
     "autoprefixer": "^10.4.16",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.0",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.4.0",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.0"
+    "typescript": "^5.9.0"
   }
 }

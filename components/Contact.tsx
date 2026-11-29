@@ -7,16 +7,12 @@ import { socials } from './SocialLinks'
 import { person } from '@/lib/site'
 
 /*
- * The form sends through EmailJS when these three env vars are set
- * (see .env.example). Without them it opens the visitor's mail app instead,
- * so the form never silently fails.
+ * Messages are delivered by FormSubmit (https://formsubmit.co) to
+ * person.contactInbox — no account or API key needed. The very first
+ * submission sends an "Activate Form" email to that inbox; click it once and
+ * every message after that is forwarded.
  */
-const EMAILJS = {
-  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
-  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-}
-const emailjsReady = Boolean(EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId)
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${person.contactInbox}`
 
 const inputClass =
   'w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/50'
@@ -28,34 +24,32 @@ function ContactForm() {
   const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [k]: e.target.value })
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-
-    if (!emailjsReady) {
-      const body = `${form.message}\n\n— ${form.name} (${form.email})`
-      window.location.href = `mailto:${person.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`
-      return
-    }
+    // Hidden honeypot field: bots fill it, people don't.
+    if ((e.currentTarget.elements.namedItem('_honey') as HTMLInputElement)?.value) return
 
     setStatus('sending')
     try {
-      const emailjs = (await import('@emailjs/browser')).default
-      await emailjs.send(
-        EMAILJS.serviceId!,
-        EMAILJS.templateId!,
-        {
-          from_name: form.name,
-          from_email: form.email,
-          reply_to: form.email,
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
           subject: form.subject,
           message: form.message,
-        },
-        { publicKey: EMAILJS.publicKey! }
-      )
+          _subject: `Portfolio contact: ${form.subject}`,
+          _replyto: form.email,
+          _template: 'table',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || `HTTP ${res.status}`)
       setStatus('sent')
       setForm({ name: '', email: '', subject: '', message: '' })
     } catch (err) {
-      console.error('EmailJS error:', err)
+      console.error('Contact form error:', err)
       setStatus('error')
     }
   }
@@ -63,6 +57,7 @@ function ContactForm() {
   return (
     <form onSubmit={submit} className="card space-y-4 p-6">
       <h3 className="text-xl font-semibold">Send a message</h3>
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="grid gap-4 sm:grid-cols-2">
         <input required placeholder="Your name" value={form.name} onChange={update('name')} className={inputClass} aria-label="Name" />
         <input required type="email" placeholder="your@email.com" value={form.email} onChange={update('email')} className={inputClass} aria-label="Email" />
@@ -79,7 +74,8 @@ function ContactForm() {
       {status === 'sent' && <p className="text-sm text-green-600">Message sent — I’ll get back to you soon.</p>}
       {status === 'error' && (
         <p className="text-sm text-red-600">
-          Couldn’t send the message. Please email me directly at {person.email}.
+          Couldn’t send the message. Please email me directly at{' '}
+          <a href={`mailto:${person.contactInbox}`} className="underline">{person.contactInbox}</a>.
         </p>
       )}
     </form>

@@ -19,6 +19,8 @@ export const person = {
   jobTitle: 'AI/ML & R&D Professional',
   headline: 'AI/ML & R&D Professional | Software & Full Stack Development',
   email: 'yogeshgawade798@gmail.com',
+  /** Inbox that receives contact-form messages (via FormSubmit). */
+  contactInbox: 'gavade.nextgen@gmail.com',
   phone: '+91-7020380723',
   city: 'Solapur',
   region: 'Maharashtra',
