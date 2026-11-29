@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowUpRight } from 'lucide-react'
 import { Monogram, Reveal, Rich, Section } from './ui'
 import { experience } from '@/lib/data'
 
@@ -32,6 +33,21 @@ const Experience = ({ preview = false }: { preview?: boolean }) => (
                   </li>
                 ))}
               </ul>
+              {x.links && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {x.links.map((l) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tag inline-flex items-center gap-1 transition-colors hover:text-accent"
+                    >
+                      {l.label} <ArrowUpRight size={12} />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </article>
         </Reveal>

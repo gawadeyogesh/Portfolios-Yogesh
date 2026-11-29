@@ -69,6 +69,7 @@ export type Experience = {
   period: string
   location: string
   bullets: string[]
+  links?: { label: string; href: string }[]
 }
 
 export const experience: Experience[] = [
@@ -97,6 +98,25 @@ export const experience: Experience[] = [
       'Developed FinTech modules: **portfolio, holdings, trades, alerts and market analysis**',
       'Implemented **real-time updates** using RabbitMQ, Redis, WebSocket and Docker',
       'Also built a Telegram bot and OCR automation; integrated **Clerk auth** for secure user data',
+    ],
+  },
+  {
+    company: 'IIT Ropar, Punjab',
+    short: 'IIT',
+    role: 'Application Developer Intern',
+    period: 'Nov 2025 – Jan 2026',
+    location: 'Punjab, India',
+    bullets: [
+      'Selected for the internship on the strength of the **NPTEL Java Gold Medal (Top 2%)**',
+      'Worked on **live projects** at IIT Ropar’s Vicharanashala lab',
+      'Contributed to **AjraSakha**, an AI agricultural advisory platform (sakha.vicharanashala.ai): an expert question–answer review workflow backed by **RAG and MCP servers** for crop practices, market prices and FAQs',
+      'Contributed to **ViBe**, an online learning platform with continuous assessment, AI-generated quizzes and smart proctoring',
+      'Stack: **TypeScript, React 19, TanStack Router & Query, Node.js, Express, MongoDB, Firebase**, and Python with **LlamaIndex and FastMCP**',
+    ],
+    links: [
+      { label: 'AjraSakha repo', href: 'https://github.com/gawadeyogesh/ajrasakha_IIT_Project' },
+      { label: 'ViBe repo', href: 'https://github.com/gawadeyogesh/vibe_IIT_Project' },
+      { label: 'AjraSakha live', href: 'https://sakha.vicharanashala.ai' },
     ],
   },
 ]
