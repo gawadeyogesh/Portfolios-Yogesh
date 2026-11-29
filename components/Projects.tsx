@@ -42,11 +42,13 @@ function ProjectCard({ p }: { p: Project }) {
 function FeaturedProject({ p, preview }: { p: Project; preview: boolean }) {
   const f = p.featured!
   const modules = preview ? f.modules.slice(0, 6) : f.modules
+  const isLive = (f.status ?? 'live') === 'live'
   return (
     <article className="card p-6 md:p-8">
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs font-medium">
-          <span className="h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden /> Live
+          <span className={`h-1.5 w-1.5 rounded-full ${isLive ? 'bg-green-500' : 'bg-accent'}`} aria-hidden />
+          {isLive ? 'Live' : 'Source code'}
         </span>
         <span className="text-xs uppercase tracking-wider text-muted-foreground">Flagship project</span>
       </div>
@@ -64,7 +66,7 @@ function FeaturedProject({ p, preview }: { p: Project; preview: boolean }) {
             rel="noopener noreferrer"
             className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Visit {new URL(p.link).hostname} <ArrowUpRight size={16} />
+            {f.linkLabel ?? `Visit ${new URL(p.link).hostname}`} <ArrowUpRight size={16} />
           </a>
         )}
       </div>
@@ -81,7 +83,7 @@ function FeaturedProject({ p, preview }: { p: Project; preview: boolean }) {
         ))}
       </ul>
 
-      <h4 className="mt-6 text-sm font-semibold">Platform modules powered by the backend</h4>
+      <h4 className="mt-6 text-sm font-semibold">{f.modulesTitle ?? 'Platform modules'}</h4>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {modules.map((m) => (
           <div key={m.name} className="rounded-md border border-metric-border bg-metric p-3">
@@ -91,7 +93,21 @@ function FeaturedProject({ p, preview }: { p: Project; preview: boolean }) {
         ))}
       </div>
       {preview && f.modules.length > modules.length && (
-        <p className="mt-3 text-xs text-muted-foreground">+ {f.modules.length - modules.length} more modules on the projects page</p>
+        <p className="mt-3 text-xs text-muted-foreground">+ {f.modules.length - modules.length} more on the projects page</p>
+      )}
+
+      {!preview && f.challenges && (
+        <>
+          <h4 className="mt-6 text-sm font-semibold">Challenges &amp; solutions</h4>
+          <div className="mt-3 divide-y divide-border rounded-md border border-border">
+            {f.challenges.map((c) => (
+              <div key={c.challenge} className="grid gap-1 p-3 text-sm sm:grid-cols-2 sm:gap-4">
+                <div className="text-foreground">{c.challenge}</div>
+                <div className="text-muted-foreground"><span className="font-mono text-xs text-accent">→ </span>{c.solution}</div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       <div className="mt-6 flex flex-wrap gap-1.5">
@@ -115,7 +131,7 @@ const Projects = ({ preview = false }: { preview?: boolean }) => {
   <Section
     id="projects"
     title={preview ? 'Featured Projects' : 'Projects'}
-    subtitle="FinTech platforms, AI/ML systems and production automation"
+    subtitle="FinTech & EdTech platforms, AI/ML systems and production automation"
     asPage={!preview}
     viewAll={preview ? { href: '/projects', label: 'View all projects' } : undefined}
   >

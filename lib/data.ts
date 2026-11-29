@@ -17,7 +17,7 @@ export const stats = [
   { value: '1', label: 'Published Patent', caption: 'Indian Utility Patent · Road Sign AI' },
   { value: '2', label: 'Live Production Websites', caption: 'Equifiz backend · Valayantra frontend' },
   { value: '6', label: 'Certifications & Awards', caption: 'IIT Madras, Oracle, NPTEL & more' },
-  { value: '6', label: 'Projects Built', caption: 'FinTech, AI/ML & automation' },
+  { value: '7', label: 'Projects Built', caption: 'FinTech, EdTech, AI/ML & automation' },
 ]
 
 export const about = {
@@ -112,8 +112,14 @@ export type Project = {
   featured?: {
     tagline: string
     role: string
+    /** 'live' shows a green Live pill; 'code' marks a project whose link is its source repo. */
+    status?: 'live' | 'code'
+    linkLabel?: string
     contributions: string[]
+    modulesTitle?: string
     modules: { name: string; detail: string }[]
+    /** Shown only on the full projects page. */
+    challenges?: { challenge: string; solution: string }[]
   }
 }
 
@@ -136,6 +142,7 @@ export const projects: Project[] = [
         'Implemented live updates and background jobs with **RabbitMQ, Redis and WebSocket**, containerised with **Docker**',
         'Integrated **Clerk authentication** so each user’s financial data stays private and secure',
       ],
+      modulesTitle: 'Platform modules powered by the backend',
       modules: [
         { name: 'Stock Screener', detail: 'Filter NSE/BSE stocks by market cap, ROE, P/E, D/E, dividend yield & sector; save custom screens' },
         { name: 'Fiz AI', detail: 'AI answers about any listed company, with charts and cited sources' },
@@ -176,6 +183,48 @@ export const projects: Project[] = [
         { name: 'Buy the Device', detail: 'Store for electronics components, sensors and microcontrollers' },
         { name: 'Our Work Showcase', detail: 'IoT, robotics and automation projects with status, category and details' },
         { name: 'Login & Admin', detail: 'User accounts plus an admin area for managing the platform' },
+      ],
+    },
+  },
+  {
+    slug: 'nodues-portal',
+    title: 'NoDues Portal — Digital No-Dues Clearance System',
+    description:
+      'A full-stack MERN app that digitises college no-dues clearance. Students track every department’s status in real time and download a QR-verifiable certificate; departments approve or reject their own sections; admins manage thousands of students with bulk CSV import, analytics and a full audit trail.',
+    tech: ['React 19', 'Vite', 'Tailwind CSS', 'Node.js 22', 'Express 5', 'MongoDB', 'Mongoose', 'Zod', 'JWT', 'PDFKit', 'Docker', 'GitHub Actions'],
+    badges: ['Full-Stack MERN', '32 Automated Tests', 'CI/CD + Docker', 'PWA'],
+    link: 'https://github.com/gawadeyogesh/nodues-portal',
+    featured: {
+      tagline: 'Replaces paper no-dues forms with online department approvals and QR-verifiable PDF certificates',
+      role: 'Full-Stack Developer · Design, build, testing & deployment',
+      status: 'code',
+      linkLabel: 'View code on GitHub',
+      contributions: [
+        'Designed and built the **full-stack application**: database models, REST API and React frontend',
+        'Rebuilt an early prototype into a **production-ready system**: moved from Create React App to **Vite** and redesigned auth around **secure cookie sessions**',
+        'Designed the **department-wise approval workflow** and **role-based access control**',
+        'Built **PDF certificate generation with QR-code verification** and a public /verify page',
+        'Hardened security: **httpOnly JWT cookies, CSRF guard, rate limiting, account lockout, OTP password reset**, Zod validation and NoSQL-injection protection',
+        'Wrote **32 automated tests** and set up **Docker, GitHub Actions CI** and deployment on Render, Vercel and MongoDB Atlas',
+      ],
+      modulesTitle: 'Key features',
+      modules: [
+        { name: 'Student Dashboard', detail: 'Live progress ring, status per department with remarks, MahaDBT ID entry' },
+        { name: 'Department Approvals', detail: 'Role-based access — each admin approves or rejects only their own sections' },
+        { name: 'QR-Verifiable Certificates', detail: 'PDF No Dues certificate with unique ID and a public /verify page' },
+        { name: 'Analytics Dashboard', detail: 'Clearance rate and pending items by section and by department' },
+        { name: 'Bulk CSV Import & Export', detail: 'Student and fee import with secure temp passwords; formula-injection-safe export' },
+        { name: 'Search & Pagination', detail: 'Server-side search, filters and pagination over indexed MongoDB queries' },
+        { name: 'Audit Log', detail: 'Every approval, rejection and manual override recorded' },
+        { name: 'Secure Auth', detail: 'Email OTP password reset and forced password change at first login' },
+        { name: 'Installable PWA', detail: 'Responsive, installable on phones and light on mobile data' },
+      ],
+      challenges: [
+        { challenge: 'Secrets and student data had been committed to the original repo', solution: 'Moved to environment-based config with startup validation and republished to a fresh, clean repository' },
+        { challenge: 'Login tokens in localStorage could be stolen by injected scripts', solution: 'Switched to httpOnly cookies with a CSRF header check and a strict CORS allow-list' },
+        { challenge: 'Frontend (Vercel) and API (Render) on different domains broke cookies in some browsers', solution: 'Proxied /api through Vercel so the session cookie stays first-party' },
+        { challenge: 'Filtering thousands of students in memory was slow', solution: 'Stored computed status on each student and used indexed MongoDB queries with pagination' },
+        { challenge: 'Paper certificates can be forged', solution: 'Unique certificate IDs with QR codes linking to a public verification page' },
       ],
     },
   },
