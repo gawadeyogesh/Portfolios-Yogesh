@@ -17,8 +17,6 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <div className="pt-20">
-      <Experience />
-    </div>
+    <Experience />
   )
 }

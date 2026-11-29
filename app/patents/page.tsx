@@ -17,8 +17,6 @@ export const metadata: Metadata = {
 
 export default function PatentsPage() {
   return (
-    <div className="pt-20">
-      <Patents />
-    </div>
+    <Patents />
   )
 }

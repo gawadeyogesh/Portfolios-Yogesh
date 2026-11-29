@@ -1,113 +1,124 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 
-const Header = () => {
-  const [isOpen, setIsOpen] = useState(false)
-  const pathname = usePathname()
+export const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Education', href: '/education' },
+  { label: 'Experience', href: '/experience' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Patents', href: '/patents' },
+  { label: 'Skills', href: '/skills' },
+  { label: 'Certifications', href: '/certifications' },
+  { label: 'Resume', href: '/Yogesh-Gavade-Resume.pdf', external: true },
+  { label: 'Contact', href: '/contact' },
+]
 
-  const menuItems = [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Skills', href: '/skills' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'Experience', href: '/experience' },
-    { label: 'Patents', href: '/patents' },
-    { label: 'Certifications', href: '/certifications' },
-    { label: 'Contact', href: '/contact' },
-  ]
+function ThemeToggle() {
+  const [dark, setDark] = useState(false)
+
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains('dark'))
+  }, [])
+
+  const toggle = () => {
+    const next = !dark
+    setDark(next)
+    document.documentElement.classList.toggle('dark', next)
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light')
+    } catch {}
+  }
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="fixed top-0 w-full backdrop-blur-md bg-dark-bg/80 border-b border-dark-border z-50"
+    <button
+      onClick={toggle}
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      className="flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:text-foreground"
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <Link href="/">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="text-2xl font-bold text-gradient cursor-pointer"
-            >
-              YG
-            </motion.div>
-          </Link>
+      {dark ? <Sun size={16} /> : <Moon size={16} />}
+    </button>
+  )
+}
 
-          {/* Desktop Menu */}
-          <div className="hidden lg:flex gap-6 items-center">
-            {menuItems.map((item) => {
-              const isActive = pathname === item.href
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={`text-sm transition-colors ${
-                    isActive
-                      ? 'text-primary-600 font-semibold'
-                      : 'text-slate-600 hover:text-primary-600'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
-          </div>
+const Header = () => {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
 
-          {/* Status Badge */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="hidden xl:flex items-center gap-2 px-4 py-2 bg-primary-500/10 border border-primary-500/30 rounded-full"
-          >
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            <span className="text-sm text-green-600">Open to Opportunities</span>
-          </motion.div>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </motion.button>
+  useEffect(() => setOpen(false), [pathname])
+
+  const linkClass = (href: string) =>
+    `text-sm transition-colors hover:text-foreground ${
+      pathname === href ? 'text-foreground font-medium' : 'text-muted-foreground'
+    }`
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all ${
+        scrolled || open ? 'border-b border-border bg-background/85 backdrop-blur-md' : 'bg-transparent'
+      }`}
+    >
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <Link href="/" className="font-serif text-xl font-semibold tracking-tight" aria-label="Home">
+          YG
+        </Link>
+
+        <div className="hidden items-center gap-6 lg:flex">
+          {navItems.map((item) =>
+            item.external ? (
+              <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass(item.href)}>
+                {item.label}
+              </a>
+            ) : (
+              <Link key={item.label} href={item.href} className={linkClass(item.href)}>
+                {item.label}
+              </Link>
+            )
+          )}
+          <ThemeToggle />
         </div>
 
-        {/* Mobile Menu */}
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="lg:hidden mt-4 pb-4 border-t border-dark-border pt-4"
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-border"
           >
-            {menuItems.map((item) => {
-              const isActive = pathname === item.href
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className={`block py-2 transition-colors ${
-                    isActive
-                      ? 'text-primary-600 font-semibold'
-                      : 'text-slate-600 hover:text-primary-600'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
-          </motion.div>
-        )}
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </nav>
-    </motion.header>
+
+      {open && (
+        <div className="border-t border-border px-6 pb-4 lg:hidden">
+          {navItems.map((item) =>
+            item.external ? (
+              <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className={`block py-2.5 ${linkClass(item.href)}`}>
+                {item.label}
+              </a>
+            ) : (
+              <Link key={item.label} href={item.href} className={`block py-2.5 ${linkClass(item.href)}`}>
+                {item.label}
+              </Link>
+            )
+          )}
+        </div>
+      )}
+    </header>
   )
 }
 

@@ -1,26 +1,15 @@
-'use client'
+import SocialLinks from './SocialLinks'
+import { person } from '@/lib/site'
 
-import { motion } from 'framer-motion'
-
-const Footer = () => {
-  const currentYear = new Date().getFullYear()
-
-  return (
-    <footer className="border-t-2 border-primary-500/30 py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent to-primary-500/5">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center"
-        >
-          <p className="text-lg md:text-xl font-semibold text-slate-900">
-            © {currentYear} Yogesh Gavade. All rights reserved.
-          </p>
-        </motion.div>
-      </div>
-    </footer>
-  )
-}
+const Footer = () => (
+  <footer className="border-t border-border">
+    <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 px-6 py-10 sm:flex-row">
+      <p className="text-sm text-muted-foreground">
+        © {new Date().getFullYear()} {person.name}. All rights reserved.
+      </p>
+      <SocialLinks />
+    </div>
+  </footer>
+)
 
 export default Footer

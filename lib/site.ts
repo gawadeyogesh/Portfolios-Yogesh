@@ -67,6 +67,7 @@ export const siteKeywords = [
 export const routes = [
   { path: '/', priority: 1.0, changeFrequency: 'monthly' as const },
   { path: '/about', priority: 0.9, changeFrequency: 'monthly' as const },
+  { path: '/education', priority: 0.8, changeFrequency: 'yearly' as const },
   { path: '/skills', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/projects', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/experience', priority: 0.8, changeFrequency: 'monthly' as const },

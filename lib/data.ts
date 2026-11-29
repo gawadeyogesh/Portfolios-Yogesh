@@ -1,0 +1,225 @@
+/**
+ * All portfolio content lives here. Every section component (home preview and
+ * full page) reads from this file, so editing a fact once updates it everywhere.
+ */
+
+export const tagline =
+  'Building Intelligent Systems with Computer Vision, Machine Learning & Full Stack Engineering'
+
+export const intro = [
+  'I’m an **AI/ML & R&D professional** working at **Ajinkya Chemtech Private Limited**, where I build AI/ML solutions, backend APIs and intelligent automation for enterprise clients.',
+  'Before that I was a **Backend Developer at Ramscript**, shipping FinTech products like **Equifiz** and **Valayantra** with Node.js, Next.js, PostgreSQL, RabbitMQ and Redis. I’m a **published Indian Utility Patent** author and an **NPTEL Java Gold Medalist (Top 2%)**.',
+]
+
+export const stats = [
+  { value: '9.13', label: 'CGPA', caption: 'B.Tech Computer Science & Engineering' },
+  { value: 'Top 2%', label: 'NPTEL Java Gold Medal', caption: 'Out of 16,000+ participants' },
+  { value: '1', label: 'Published Patent', caption: 'Indian Utility Patent · Road Sign AI' },
+  { value: '2', label: 'Live FinTech Products', caption: 'Equifiz & Valayantra' },
+  { value: '6', label: 'Certifications & Awards', caption: 'IIT Madras, Oracle, NPTEL & more' },
+  { value: '6', label: 'Projects Built', caption: 'FinTech, AI/ML & automation' },
+]
+
+export const about = {
+  subtitle: 'AI/ML engineer, researcher, and problem solver',
+  paragraphs: [
+    'I’m an **AI/ML & R&D Professional** with expertise in Software and Full Stack Development, currently working as **Technical Support Executive & AI/ML Engineer at Ajinkya Chemtech Private Limited**, delivering innovative technology solutions.',
+    'My core competencies span **Computer Vision, Machine Learning, and Patent & Technology Innovation**. I design and implement intelligent AI/ML systems using deep learning frameworks, develop full-stack applications with Next.js, and use Java, Python and SQL for scalable backend solutions.',
+    'As a **published patent author** (Indian Utility Patent — Application No. 202621072786) and **NPTEL Java Gold Medalist** (Top 2%), I combine academic excellence with practical innovation to solve real-world problems.',
+  ],
+  highlights: [
+    'AI/ML & Computer Vision Model Development',
+    'Patent & Technology Innovation',
+    'Full Stack Development (Java · Python · SQL · Next.js)',
+    'Production FinTech Backend Systems',
+  ],
+}
+
+export type Education = {
+  school: string
+  short: string
+  degree: string
+  period: string
+  location: string
+  tags: string[]
+  details: string[]
+}
+
+export const education: Education[] = [
+  {
+    school: 'Tatyasaheb Kore Institute of Engineering and Technology',
+    short: 'TK',
+    degree: 'B.Tech in Computer Science & Engineering',
+    period: '2022 – 2026',
+    location: 'Warananagar, Maharashtra',
+    tags: ['CGPA 9.13', 'Academic Rank Holder', 'Best Outgoing Student'],
+    details: [
+      'Led the final-year project team for a Road Sign Recognition System using CNN and RL-GAN',
+      'Published Indian Utility Patent (Application No. 202621072786)',
+      'NPTEL Java Gold Medalist — Top 2% of 16,000+ participants',
+      'Completed NPTEL — Introduction to Machine Learning (IIT Madras)',
+    ],
+  },
+]
+
+export type Experience = {
+  company: string
+  short: string
+  role: string
+  period: string
+  location: string
+  bullets: string[]
+}
+
+export const experience: Experience[] = [
+  {
+    company: 'Ajinkya Chemtech Private Limited',
+    short: 'AC',
+    role: 'Technical Support Executive & AI/ML Engineer',
+    period: 'Present',
+    location: 'India',
+    bullets: [
+      'Developing **AI/ML solutions** and intelligent automation systems for enterprise clients',
+      'Creating **backend APIs and microservices** using Python, Java and Node.js',
+      'Designing **cloud-based architectures** on AWS, Azure and Google Cloud',
+      'Implementing cybersecurity frameworks and network security protocols',
+    ],
+  },
+  {
+    company: 'Ramscript Private Limited',
+    short: 'RS',
+    role: 'Backend Developer',
+    period: 'January 2026 – Recent',
+    location: 'India',
+    bullets: [
+      'Built **REST APIs and automation workflows** with Node.js, Next.js, Prisma ORM, PostgreSQL and MongoDB',
+      'Developed FinTech modules: **portfolio, holdings, trades, alerts and market analysis**',
+      'Implemented **real-time updates** using RabbitMQ, Redis, WebSocket and Docker',
+      'Worked on live products **Equifiz, Valayantra**, a Telegram bot and OCR automation; integrated Clerk auth',
+    ],
+  },
+]
+
+export type Project = {
+  slug: string
+  title: string
+  description: string
+  tech: string[]
+  badges: string[]
+  link?: string
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'equifiz',
+    title: 'Equifiz — Investment & Market Analysis Platform',
+    description:
+      'Scalable backend APIs for portfolio management, holdings, trades, alerts and real-time market analysis.',
+    tech: ['Node.js', 'Next.js', 'PostgreSQL', 'MongoDB', 'RabbitMQ', 'Redis', 'WebSocket', 'Docker'],
+    badges: ['Live Product', 'Real-time'],
+    link: 'https://test.equifiz.com',
+  },
+  {
+    slug: 'road-sign-recognition',
+    title: 'Road Sign Recognition System',
+    description:
+      'CNN-based traffic sign recognition with an RL-guided GAN that reconstructs damaged or partially visible signs.',
+    tech: ['Python', 'TensorFlow', 'Keras', 'CNN', 'GAN', 'OpenCV'],
+    badges: ['Patent Published', 'Team Lead'],
+    link: '/patents',
+  },
+  {
+    slug: 'fintech-modules',
+    title: 'FinTech Microservices',
+    description:
+      'Portfolio management, holdings tracking, trade execution, alerts and market analysis services in production.',
+    tech: ['REST APIs', 'Prisma', 'PostgreSQL', 'Microservices'],
+    badges: ['Production Code'],
+  },
+  {
+    slug: 'automation-systems',
+    title: 'Automation Systems',
+    description:
+      'Telegram bots, OCR automation workflows and news automation for real-time data processing and notifications.',
+    tech: ['Node.js', 'Telegram API', 'OCR', 'RabbitMQ'],
+    badges: ['Production'],
+  },
+  {
+    slug: 'valayantra',
+    title: 'Valayantra',
+    description:
+      'FinTech platform with advanced portfolio analytics and investment management features.',
+    tech: ['Next.js', 'React', 'Backend APIs', 'Database Design'],
+    badges: ['FinTech Product'],
+  },
+  {
+    slug: 'dsa',
+    title: 'Data Structures & Algorithms',
+    description:
+      'Regular problem-solving on LeetCode and GeeksforGeeks with a focus on complexity analysis and optimisation.',
+    tech: ['Java', 'Python', 'C++', 'Algorithms'],
+    badges: ['Practice'],
+    link: 'https://leetcode.com/u/yogeshgawade798/',
+  },
+]
+
+export const patent = {
+  title:
+    'Road Sign Recognition System Using CNN and Reinforcement Learning Guided GAN-Based Reconstruction for Damaged Road Signs',
+  venue: 'Indian Utility Patent · Application No. 202621072786',
+  date: 'Published 26 June 2026',
+  status: 'Published',
+  role: 'Team Leader',
+  summary:
+    'An AI framework that uses a CNN for traffic sign classification and a Reinforcement Learning Guided GAN (RL-GAN) to reconstruct damaged or partially visible road signs, giving robust recognition under challenging real-world conditions.',
+  tech: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'CNN', 'GAN', 'Reinforcement Learning', 'NumPy', 'Pandas'],
+  responsibilities: [
+    'Project coordination and team leadership',
+    'Technical documentation and research paper preparation',
+    'Patent drafting and filing',
+    'Deep learning model development and optimisation',
+  ],
+}
+
+export const researchInterests = [
+  { title: 'Computer Vision', items: ['Image Classification', 'Object Recognition', 'Image Reconstruction'] },
+  { title: 'Machine Learning & AI', items: ['Deep Learning', 'GANs', 'Reinforcement Learning'] },
+  { title: 'Backend Systems', items: ['Microservices', 'Real-time Pipelines', 'Message Queues'] },
+  { title: 'Innovation', items: ['Patent Drafting', 'R&D', 'Technical Writing'] },
+]
+
+export const skillGroups = [
+  {
+    title: 'Programming Languages',
+    skills: ['🐍 Python', '☕ Java', '🟨 JavaScript', '🔷 TypeScript', '🗄️ SQL', '⚙️ C++', 'C', 'HTML/CSS'],
+  },
+  {
+    title: 'AI/ML & Computer Vision',
+    skills: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'Keras', 'OpenCV', 'CNN', 'GAN', 'NLP', 'Deep Learning'],
+  },
+  {
+    title: 'Full Stack Development',
+    skills: ['Next.js', 'React.js', 'Node.js', 'Express.js', 'Spring Boot', 'Prisma', 'REST APIs', 'Microservices'],
+  },
+  {
+    title: 'Databases',
+    skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Elasticsearch', 'Database Design'],
+  },
+  {
+    title: 'Cloud & DevOps',
+    skills: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'RabbitMQ', 'Jenkins', 'Linux', 'Git/GitHub', 'Postman'],
+  },
+  {
+    title: 'R&D & Professional',
+    skills: ['Patent Drafting', 'Technical Documentation', 'System Design', 'Problem Solving', 'Team Leadership'],
+  },
+]
+
+export const certifications = [
+  { title: 'NPTEL Java Gold Medalist', issuer: 'NPTEL', year: '2025', note: 'Top 2% of 16,000+ participants' },
+  { title: 'Introduction to Machine Learning', issuer: 'IIT Madras · NPTEL', year: '2025', note: 'ML fundamentals and algorithms' },
+  { title: 'Oracle Cloud Infrastructure — AI Foundations Associate', issuer: 'Oracle', year: '2025', note: 'Cloud infrastructure & AI foundations' },
+  { title: 'Oracle Cloud Generative AI Professional', issuer: 'Oracle', year: '2025', note: 'Generative AI on OCI' },
+  { title: 'Smart India Hackathon', issuer: 'Government of India', year: '2024', note: 'National-level hackathon participant' },
+  { title: 'Academic Rank Holder', issuer: 'TKIET', year: '2026', note: 'Best Outgoing Student — CSE' },
+]
