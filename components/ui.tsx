@@ -20,7 +20,9 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   )
 }
 
-/** A page section: serif heading, muted subtitle, content, optional "View all" link. */
+const sectionOrder = ['impact', 'about', 'education', 'experience', 'projects', 'patents', 'skills', 'certifications', 'contact']
+
+/** A page section: numbered mono label, display heading, muted subtitle, content, optional "View all" link. */
 export function Section({
   id,
   title,
@@ -41,6 +43,10 @@ export function Section({
     <section id={id} className={`scroll-mt-20 ${asPage ? 'pt-28 pb-20' : 'py-16 md:py-20'}`}>
       <div className="mx-auto max-w-4xl px-6">
         <Reveal className="mb-10">
+          <p className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-accent">
+            <span>{String(sectionOrder.indexOf(id) + 1).padStart(2, '0')} / {id}</span>
+            <span className="h-px w-12 bg-accent/40" aria-hidden />
+          </p>
           <Heading className={`${asPage ? 'text-4xl md:text-5xl' : 'text-3xl md:text-4xl'} font-semibold`}>{title}</Heading>
           {subtitle && <p className="mt-3 text-muted-foreground">{subtitle}</p>}
         </Reveal>
@@ -82,7 +88,7 @@ export function Rich({ text }: { text: string }) {
 /** Square initials tile, used in place of an organisation logo. */
 export function Monogram({ text }: { text: string }) {
   return (
-    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-muted font-serif text-sm font-semibold">
+    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-muted font-mono text-sm font-semibold text-accent">
       {text}
     </div>
   )

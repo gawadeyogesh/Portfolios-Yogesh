@@ -13,7 +13,7 @@
     --border: 0 0% 90%;
     --primary: 0 0% 10%;
     --primary-foreground: 0 0% 100%;
-    --hover-accent: 220 60% 50%;
+    --hover-accent: 172 66% 32%;
     --metric-bg: 0 0% 98%;
     --metric-border: 0 0% 92%;
     color-scheme: light;
@@ -28,7 +28,7 @@
     --border: 0 0% 20%;
     --primary: 0 0% 95%;
     --primary-foreground: 0 0% 10%;
-    --hover-accent: 220 60% 60%;
+    --hover-accent: 168 70% 50%;
     --metric-bg: 0 0% 10%;
     --metric-border: 0 0% 18%;
     color-scheme: dark;
@@ -46,7 +46,7 @@
   }
 
   h1, h2, h3 {
-    @apply font-serif tracking-tight;
+    @apply font-display tracking-tight;
   }
 
   ::selection {
@@ -64,6 +64,16 @@
 }
 
 @layer components {
+  .bg-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  }
+
+  .badge-accent {
+    @apply rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent;
+  }
+
   .link-underline {
     @apply underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }

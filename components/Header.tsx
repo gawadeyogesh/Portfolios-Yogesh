@@ -71,8 +71,9 @@ const Header = () => {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link href="/" className="font-serif text-xl font-semibold tracking-tight" aria-label="Home">
-          YG
+        <Link href="/" className="flex items-center gap-2 font-mono text-sm font-semibold" aria-label="Home">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-white">YG</span>
+          <span className="hidden sm:inline">yogesh.gavade</span>
         </Link>
 
         <div className="hidden items-center gap-6 lg:flex">

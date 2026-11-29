@@ -14,7 +14,7 @@ const Patents = ({ preview = false }: { preview?: boolean }) => (
     <Reveal>
       <article className="card p-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground">{patent.status}</span>
+          <span className="badge-accent">{patent.status}</span>
           <span className="text-sm text-muted-foreground">{patent.date}</span>
         </div>
         <h3 className="mt-3 text-lg font-semibold leading-snug">{patent.title}</h3>

@@ -16,20 +16,30 @@ const fade = (delay: number) => ({
 })
 
 const Hero = () => (
-  <section className="pt-32 pb-16 md:pt-40 md:pb-20">
+  <section className="relative pt-32 pb-16 md:pt-40 md:pb-20">
+    <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
     <div className="mx-auto max-w-4xl px-6">
       <div className="flex flex-col-reverse gap-10 md:flex-row md:items-start md:justify-between">
         <div className="flex-1">
-          <motion.div {...fade(0)} className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin size={14} />
-            {person.city}, {person.region}, {person.country}
+          <motion.div {...fade(0)} className="mb-5 flex flex-wrap items-center gap-3 text-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              Open to opportunities
+            </span>
+            <span className="flex items-center gap-1.5 text-muted-foreground">
+              <MapPin size={14} />
+              {person.city}, {person.region}
+            </span>
           </motion.div>
 
-          <motion.h1 {...fade(0.05)} className="text-5xl font-semibold leading-[1.05] md:text-6xl">
-            {person.name}
+          <motion.h1 {...fade(0.05)} className="text-5xl font-bold leading-[1.05] md:text-7xl">
+            {person.firstName} <span className="text-accent">{person.lastName}</span>
           </motion.h1>
 
-          <motion.p {...fade(0.1)} className="mt-4 font-serif text-xl italic text-muted-foreground md:text-2xl">
+          <motion.p {...fade(0.1)} className="mt-4 text-lg text-muted-foreground md:text-xl">
             {tagline}
           </motion.p>
 
@@ -45,7 +55,7 @@ const Hero = () => (
             width={176}
             height={176}
             priority
-            className="h-36 w-36 rounded-full border border-border object-cover grayscale-[15%] md:h-44 md:w-44"
+            className="h-36 w-36 rotate-2 rounded-2xl border border-border object-cover shadow-[8px_8px_0_0_hsl(var(--hover-accent)/0.35)] transition-transform duration-300 hover:rotate-0 md:h-48 md:w-48"
           />
         </motion.div>
       </div>

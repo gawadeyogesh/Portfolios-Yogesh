@@ -22,7 +22,7 @@ function ProjectCard({ p }: { p: Project }) {
       </div>
       <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
         {p.badges.map((b) => (
-          <span key={b} className="rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground">
+          <span key={b} className="badge-accent">
             {b}
           </span>
         ))}
@@ -54,7 +54,7 @@ function FeaturedProject({ p, preview }: { p: Project; preview: boolean }) {
       <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
           <h3 className="text-2xl font-semibold md:text-3xl">{p.title}</h3>
-          <p className="mt-1 font-serif italic text-muted-foreground">{f.tagline}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{f.tagline}</p>
           <p className="mt-2 text-sm text-muted-foreground">{f.role}</p>
         </div>
         {p.link && (
@@ -101,7 +101,7 @@ function FeaturedProject({ p, preview }: { p: Project; preview: boolean }) {
       </div>
       <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
         {p.badges.map((b) => (
-          <span key={b} className="rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground">{b}</span>
+          <span key={b} className="badge-accent">{b}</span>
         ))}
       </div>
     </article>
