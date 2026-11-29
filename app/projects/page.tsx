@@ -4,7 +4,7 @@ import { person } from '@/lib/site'
 
 const title = 'Projects — FinTech Platforms & AI/ML Systems'
 const description =
-  `Featured engineering work by ${person.name}: Equifiz investment and market analysis platform, ` +
+  `Featured engineering work by ${person.name}: Equifiz (equifiz.com), a live stock, fund and IPO research platform for Indian investors whose production backend he built; ` +
   'a CNN plus RL-GAN Road Sign Recognition system, FinTech microservices, Telegram and OCR ' +
   'automation, and the Valayantra platform.'
 

@@ -92,10 +92,11 @@ export const experience: Experience[] = [
     period: 'January 2026 – Recent',
     location: 'India',
     bullets: [
+      'Built the full production backend for **Equifiz** (equifiz.com), a live stock, fund & IPO research platform for Indian investors',
       'Built **REST APIs and automation workflows** with Node.js, Next.js, Prisma ORM, PostgreSQL and MongoDB',
       'Developed FinTech modules: **portfolio, holdings, trades, alerts and market analysis**',
       'Implemented **real-time updates** using RabbitMQ, Redis, WebSocket and Docker',
-      'Worked on live products **Equifiz, Valayantra**, a Telegram bot and OCR automation; integrated Clerk auth',
+      'Also worked on **Valayantra**, a Telegram bot and OCR automation; integrated Clerk auth for secure user data',
     ],
   },
 ]
@@ -107,17 +108,49 @@ export type Project = {
   tech: string[]
   badges: string[]
   link?: string
+  /** Flagship projects get a full-width card with extra detail. */
+  featured?: {
+    tagline: string
+    role: string
+    contributions: string[]
+    modules: { name: string; detail: string }[]
+  }
 }
 
 export const projects: Project[] = [
   {
     slug: 'equifiz',
-    title: 'Equifiz — Investment & Market Analysis Platform',
+    title: 'Equifiz — Stock, Fund & IPO Research Platform',
     description:
-      'Scalable backend APIs for portfolio management, holdings, trades, alerts and real-time market analysis.',
-    tech: ['Node.js', 'Next.js', 'PostgreSQL', 'MongoDB', 'RabbitMQ', 'Redis', 'WebSocket', 'Docker'],
-    badges: ['Live Product', 'Real-time'],
-    link: 'https://test.equifiz.com',
+      'A live research and analytics platform for Indian investors: screen NSE & BSE stocks, compare mutual funds and ETFs, track portfolios and ask Fiz AI about any listed company. I built its production backend end to end.',
+    tech: ['Node.js', 'Next.js', 'Prisma', 'PostgreSQL', 'MongoDB', 'RabbitMQ', 'Redis', 'WebSocket', 'Docker', 'Clerk Auth'],
+    badges: ['Live in Production', 'Full Backend Ownership', 'NSE & BSE Coverage'],
+    link: 'https://equifiz.com',
+    featured: {
+      tagline: 'Invest Simpler, Trade Smarter — market intelligence for every Indian investor',
+      role: 'Backend Developer · Ramscript Private Limited',
+      contributions: [
+        'Designed and built the **production backend and REST APIs** behind the platform using Node.js, Next.js and Prisma ORM',
+        'Modelled market, company, fund and user data across **PostgreSQL and MongoDB**',
+        'Built **portfolio, holdings, trades, watchlist and price-alert** services with P&L, XIRR and CAGR calculations',
+        'Implemented live updates and background jobs with **RabbitMQ, Redis and WebSocket**, containerised with **Docker**',
+        'Integrated **Clerk authentication** so each user’s financial data stays private and secure',
+      ],
+      modules: [
+        { name: 'Stock Screener', detail: 'Filter NSE/BSE stocks by market cap, ROE, P/E, D/E, dividend yield & sector; save custom screens' },
+        { name: 'Fiz AI', detail: 'AI answers about any listed company, with charts and cited sources' },
+        { name: 'Portfolio Monitoring', detail: 'Holdings, unrealised P&L, XIRR, CAGR and sector split' },
+        { name: 'Watchlist & Alerts', detail: 'Price alerts that notify users when a stock hits a target' },
+        { name: 'Company Pages', detail: 'Price, valuation ratios, financials, shareholding, peers and news' },
+        { name: 'Fiz Quest', detail: 'Virtual trading with ₹10L virtual cash, lobbies and one-on-one duels' },
+        { name: 'Mutual Funds & ETFs', detail: 'NAV, returns, risk ratios, holdings and side-by-side comparison' },
+        { name: 'IPOs, Indices & Bonds', detail: 'Upcoming IPOs, index constituents and bonds by yield & rating' },
+        { name: 'Valuation Models', detail: 'DCF, reverse DCF, dividend discount and Graham models' },
+        { name: 'Sector & Correlation', detail: 'Sector performance and how stocks, sectors and indices move together' },
+        { name: 'Fiz Swipe', detail: 'Swipe through company decks into watchlist or research queues' },
+        { name: 'News & Super Investors', detail: 'Market news, results, announcements and top investors’ holdings' },
+      ],
+    },
   },
   {
     slug: 'road-sign-recognition',
